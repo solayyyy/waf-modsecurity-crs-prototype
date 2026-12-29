@@ -1,0 +1,35 @@
+services:
+  backend:
+    image: python:3.12-alpine
+    working_dir: /app
+    volumes:
+      - ./backend:/app
+    command: ["python", "/app/app.py"]
+    expose:
+      - "8080"
+  juice-shop:
+    image: bkimminich/juice-shop
+    expose:
+      - "3000"
+
+  waf:
+    image: owasp/modsecurity-crs:nginx
+    depends_on:
+      - backend
+    ports:
+      - "8443:8443"
+    environment:
+      BACKEND: "http://backend:8080"
+      SERVER_NAME: "localhost"
+      PARANOIA: "2"
+      # Mode détection au démarrage (pas de blocage brutal avant tuning)
+      BLOCKING_PARANOIA: "2"
+      MODSEC_RULE_ENGINE: "On"
+      MODSEC_REQ_BODY_ACCESS: "On"
+      ALLOWED_METHODS: "GET HEAD POST OPTIONS"
+      SSL_CERT_FILE: "/etc/nginx/certs/server.crt"
+      SSL_CERT_KEY_FILE: "/etc/nginx/certs/server.key"
+    volumes:
+      - ./certs:/etc/nginx/certs:ro
+    healthcheck:
+      disable: true

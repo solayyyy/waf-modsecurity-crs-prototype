@@ -1,0 +1,10 @@
+scenario,categorie,type_attendu,chemin,user_agent,code_http,latence_ms,bloque,erreur
+detection,legitime,normal,/,Mozilla/5.0 (compatible; LabWAF/1.0),200,16.51,False,
+detection,legitime,normal,/api/items,Mozilla/5.0 (compatible; LabWAF/1.0),200,23.00,False,
+detection,legitime,normal,/rest/products/search?q=apple,Mozilla/5.0 (compatible; LabWAF/1.0),200,31.19,False,
+detection,legitime,normal,/rest/products/search?q=orange+juice,Mozilla/5.0 (compatible; LabWAF/1.0),200,30.38,False,
+detection,SQLi,attaque,/?id=1%20OR%201=1,Mozilla/5.0 (compatible; LabWAF/1.0),200,31.68,False,
+detection,SQLi,attaque,"/rest/products/search?q=%27%20UNION%20SELECT%201,2,3--",Mozilla/5.0 (compatible; LabWAF/1.0),200,31.70,False,
+detection,XSS,attaque,/rest/products/search?q=%3Cscript%3Ealert(1)%3C/script%3E,Mozilla/5.0 (compatible; LabWAF/1.0),200,32.00,False,
+detection,LFI,attaque,/rest/products/search?q=../../../etc/passwd,Mozilla/5.0 (compatible; LabWAF/1.0),200,10.04,False,
+detection,Scanner,attaque,/,sqlmap/1.7,200,9.66,False,
