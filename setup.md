@@ -1,6 +1,6 @@
 # Guide de déploiement (Setup) — Prototype WAF Layer 7
 
-Ce guide permet aux membres du groupe de récupérer le projet, générer les certificats HTTPS locaux, démarrer le pare-feu applicatif (**NGINX + ModSecurity v3 + OWASP CRS**) et reproduire les 4 campagnes de tests.
+Ce guide permet de récupérer le projet, générer les certificats HTTPS locaux, démarrer le pare-feu applicatif (**NGINX + ModSecurity v3 + OWASP CRS**) et reproduire les 4 campagnes de tests.
 
 ## 1. Prérequis
 
